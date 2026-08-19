@@ -1027,7 +1027,10 @@ const backupUserData = async function() {
             µb.getModifiedSettings(µb.userSettings, µb.userSettingsDefault),
         selectedFilterLists: µb.selectedFilterLists,
         hiddenSettings:
-            µb.getModifiedSettings(µb.hiddenSettings, µb.hiddenSettingsDefault),
+            Object.assign(
+                µb.getModifiedSettings(µb.hiddenSettings, µb.hiddenSettingsDefault),
+                µb.hiddenSettingsAdmin
+            ),
         whitelist: µb.arrayFromWhitelist(µb.netWhitelist),
         dynamicFilteringString: permanentFirewall.toString(),
         urlFilteringString: permanentURLFiltering.toString(),
